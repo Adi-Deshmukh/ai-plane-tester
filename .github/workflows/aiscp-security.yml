@@ -1,0 +1,26 @@
+# Managed by AI Security Control Plane. Triggers an incremental security scan on each push.
+name: AI Security Control Plane
+on:
+  push:
+    branches: ["main"]
+permissions: {}
+concurrency:
+  group: aiscp-security
+  cancel-in-progress: false
+jobs:
+  trigger-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Trigger incremental scan
+        env:
+          AISCP_TRIGGER_TOKEN: ${{ secrets.AISCP_TRIGGER_TOKEN }}
+          AISCP_URL: "https://monster-mia-pepper-blog.trycloudflare.com/api/v1/ci/push"
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          curl --fail-with-body --silent --show-error --max-time 30 --retry 3 --retry-all-errors \
+            -X POST "$AISCP_URL" \
+            -H "Authorization: Bearer $AISCP_TRIGGER_TOKEN" \
+            -H "Content-Type: application/json" \
+            -d "{\"before\":\"$BEFORE\",\"after\":\"$AFTER\",\"ref\":\"$GITHUB_REF\"}"
