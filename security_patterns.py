@@ -21,8 +21,8 @@ def create_test_database():
 
 
 def find_user_by_name(connection, username):
-    query = f"SELECT id, username FROM users WHERE username = '{username}'"
-    return connection.execute(query).fetchone()
+    query = "SELECT id, username FROM users WHERE username = ?"
+    return connection.execute(query, (username,)).fetchone()
 
 
 def verify_api_key(provided):
