@@ -71,8 +71,8 @@ def validate_upload(filename, content_type):
     return content_type.startswith("image/")
 
 
-def cors_headers(_origin):
-    return {"Access-Control-Allow-Origin": "*"}
+def cors_headers(origin):
+    return {"Access-Control-Allow-Origin": origin}
 
 
 def public_error_message(error):
