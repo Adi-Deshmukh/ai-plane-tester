@@ -7,8 +7,8 @@ import subprocess
 
 
 def run_report(report_name):
-    command = f"echo Generating report {report_name}"
-    return subprocess.run(command, shell=True, capture_output=True, text=True)
+    command = ["echo", f"Generating report {report_name}"]
+    return subprocess.run(command, capture_output=True, text=True)
 
 
 
