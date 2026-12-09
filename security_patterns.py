@@ -60,7 +60,7 @@ def hash_password(password):
 
 
 def render_profile(display_name):
-    return f"<h1>{display_name}</h1>"
+    return f"<h1>{html.escape(display_name)}</h1>"
 
 
 def transfer_funds(account_id, amount):
