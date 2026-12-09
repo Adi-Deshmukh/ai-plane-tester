@@ -43,6 +43,10 @@ def run_report(report_name):
 
 
 def fetch_url(url):
+    from urllib.parse import urlparse
+    parsed = urlparse(url)
+    if parsed.scheme not in ("http", "https") or parsed.hostname not in ("example.com", "api.example.com"):
+        raise ValueError("Invalid URL")
     return urllib.request.urlopen(url, timeout=1)
 
 
