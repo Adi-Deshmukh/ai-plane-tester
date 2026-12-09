@@ -51,7 +51,8 @@ def read_upload(upload_directory, supplied_path):
 
 
 def deserialize_payload(payload):
-    return pickle.loads(payload)
+    import json
+    return json.loads(payload)
 
 
 def hash_password(password):
