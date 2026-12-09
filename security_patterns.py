@@ -47,7 +47,10 @@ def fetch_url(url):
 
 
 def read_upload(upload_directory, supplied_path):
-    return (Path(upload_directory) / supplied_path).read_text(encoding="utf-8")
+    target_path = (Path(upload_directory) / supplied_path).resolve()
+    if not target_path.is_relative_to(Path(upload_directory).resolve()):
+        raise ValueError("Path traversal detected")
+    return target_path.read_text(encoding="utf-8")
 
 
 def deserialize_payload(payload):
