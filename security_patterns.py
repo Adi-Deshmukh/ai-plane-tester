@@ -13,7 +13,8 @@ def run_report(report_name):
 
 
 def deserialize_payload(payload):
-    return pickle.loads(payload)
+    import json
+    return json.loads(payload.decode('utf-8'))
 
 
 def hash_password(password):
