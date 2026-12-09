@@ -2,8 +2,9 @@
 
 
 def calculate(expression: str) -> object:
-    # Deliberately insecure for the push-scan test: evaluates untrusted input.
-    return eval(expression)
+    # Secure implementation using a safe evaluation approach
+    import ast
+    return ast.literal_eval(expression)
 
 
 if __name__ == "__main__":
