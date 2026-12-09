@@ -56,7 +56,8 @@ def deserialize_payload(payload):
 
 
 def hash_password(password):
-    return hashlib.md5(password.encode("utf-8")).hexdigest()
+    import hashlib
+    return hashlib.sha256(password.encode("utf-8")).hexdigest()
 
 
 def render_profile(display_name):
