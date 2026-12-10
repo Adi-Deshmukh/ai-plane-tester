@@ -15,11 +15,15 @@ jobs:
       - name: Trigger incremental scan
         env:
           AISCP_TRIGGER_TOKEN: ${{ secrets.AISCP_TRIGGER_TOKEN }}
-          AISCP_URL: "https://latina-holidays-incorporate-resident.trycloudflare.com/api/v1/ci/push"
+          AISCP_URL: "https://charleston-inclusion-arcade-such.trycloudflare.com/api/v1/ci/push"
           BEFORE: ${{ github.event.before }}
           AFTER: ${{ github.sha }}
         run: |
-          curl --fail-with-body --silent --show-error --max-time 30 --retry 3 --retry-all-errors \
+          if [ -z "$AISCP_TRIGGER_TOKEN" ]; then
+            echo "::error::AISCP_TRIGGER_TOKEN secret is missing; reinstall push scans."
+            exit 1
+          fi
+          curl --fail-with-body --silent --show-error --max-time 30 --retry 3 --retry-connrefused \
             -X POST "$AISCP_URL" \
             -H "Authorization: Bearer $AISCP_TRIGGER_TOKEN" \
             -H "Content-Type: application/json" \
